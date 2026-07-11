@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Interaktif Lucu ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #ffe6eb;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .cat-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .floating-cat {
+            position: absolute;
+            font-size: 30px;
+            animation: floatAnimation 6s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes floatAnimation {
+            0% { transform: translateY(110vh) translateX(0) rotate(0deg); }
+            50% { transform: translateY(50vh) translateX(50px) rotate(180deg); }
+            100% { transform: translateY(-10vh) translateX(0) rotate(360deg); }
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            border: 3px solid #ffb6c1;
+            position: relative;
+        }
+        .profile-img {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 4px solid #ffb6c1;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #d63384;
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            height: 70px;
+            position: relative;
+        }
+        .btn {
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+        }
+        .btn-yes { 
+            background-color: #28a745; 
+            color: white; 
+        }
+        .btn-no { 
+            background-color: #dc3545; 
+            color: white; 
+            transition: all 0.1s ease;
+        }
+        .alert-msg { 
+            color: #b21f2d; 
+            font-weight: bold; 
+            margin-top: 15px; 
+            min-height: 24px; 
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="cat-bg" id="catBg"></div>
+
+    <!-- Halaman 1 -->
+    <div class="container" id="page1">
+        <img src="https://i.ibb.co/3YGXsDn3/image.jpg" class="profile-img" alt="Foto">
+        <h1>Apakah menurutmu ini makhluk paling cantik yang pernah dilihat matamu? 😍</h1>
+        <div class="btn-container">
+            <button class="btn btn-yes" onclick="goToPage2()">Yes</button>
+            <button class="btn btn-no" id="noBtn1" onmouseover="escapeButton(this)" onclick="escapeButton(this)">No</button>
+        </div>
+        <div class="alert-msg" id="alert1"></div>
+    </div>
+
+    <!-- Halaman 2 -->
+    <div class="container hidden" id="page2">
+        <img src="https://i.ibb.co/3YGXsDn3/image.jpg" class="profile-img" alt="Foto">
+        <h1>Carikan aku satu lagi seperti ini 👈👉 📸</h1>
+        <div class="btn-container">
+            <button class="btn btn-yes" onclick="goToFinalPage()">Yes</button>
+            <button class="btn btn-no" id="noBtn2" onmouseover="escapeButton(this)" onclick="escapeButton(this)">No</button>
+        </div>
+        <div class="alert-msg" id="alert2"></div>
+    </div>
+
+    <!-- Halaman Akhir -->
+    <div class="container hidden" id="finalPage">
+        <h1 style="font-size: 50px;">💖✨</h1>
+        <h1>Aku tahu kamu punya hati yang besar dan bakal kirim lagi 🥰🌸</h1>
+    </div>
+
+    <script>
+        const funnyMessages = [
+            "Kamu bohong ya! 🤥", "Jangan coba-coba! 😹", "Nggak bisa klik No wkwk! ⛔",
+            "Tombolnya lebih cepat dari tanganmu 😂", "Matamu bilang Yes kok 😉",
+            "Tombolnya kabur karena kamu bohong! 🏃‍♂️", "Hatimu terlalu baik buat bilang No ❤️",
+            "Harus pilih Yes pokoknya 🤭", "Kucingnya nanti sedih lho 😾", "Jangan gengsi deh 🤍"
+        ];
+
+        // تأثير القطط الطائرة الخلفية
+        const cats = ['🐱', '🐈', '🐾', '😸', '😻'];
+        setInterval(() => {
+            const cat = document.createElement('div');
+            cat.className = 'floating-cat';
+            cat.innerText = cats[Math.floor(Math.random() * cats.length)];
+            cat.style.left = Math.random() * 100 + 'vw';
+            document.getElementById('catBg').appendChild(cat);
+            setTimeout(() => cat.remove(), 6000);
+        }, 400);
+
+        // دالة الهروب الذكية في كامل الشاشة
+        function escapeButton(button) {
+            // أول ما يلمسه يحوله لـ fixed عشان يهرب بحرية كاملة بره الكارد
+            if (button.style.position !== 'fixed') {
+                button.style.position = 'fixed';
+            }
+            
+            // حساب أبعاد عشوائية بحيث يفضل داخل حدود شاشة الموبايل أو الكمبيوتر
+            const maxX = window.innerWidth - button.offsetWidth - 20;
+            const maxY = window.innerHeight - button.offsetHeight - 20;
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+            
+            // تغيير الجمل العشوائية
+            const msg = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+            document.getElementById('alert1').innerText = msg;
+            document.getElementById('alert2').innerText = msg;
+        }
+
+        function goToPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        function goToFinalPage() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('finalPage').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
